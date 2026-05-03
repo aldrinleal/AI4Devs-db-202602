@@ -1,82 +1,21 @@
-# Prompts Iniciales - Aldrin Leal (AL)
+# Claude Prompts for `/home/aldrin/projetos/sources/lidr/db`
 
-## Contexto del ejercicio
+_7 prompt(s) across 1 project(s)_
 
-Ejercicio de modelado de base de datos para el sistema LTI (Talent Tracking System).
-El objetivo fue expandir el esquema Prisma existente para soportar el flujo completo
-de aplicaciones a posiciones, incluyendo entrevistas y flujos de entrevista.
+## `.`
 
----
+- **2026-05-03 16:25 UTC** — a. empiece haciendo un fork hacia `aldrinleal` b. /init c. lea - y implemente - eso: --- En este ejercicio vamos a trabajar a fondo con el modelo de datos de LTI.  1. Descarga el repositorio base de Github Apóyate en el repositorio base para este ejercicio:  AI4Devs-db    2. Realiza el ejercicio Tu misión en este ejercicio es actualizar la base de datos con las nuevas entidades que nos permitan operar el flujo completo de aplicación para diversas posiciones.  Usando la IA (y los conocimientos adquiridos en este módulo) procede a convertir el ERD en formato mermaid que te proporcionamos, a un script SQL. Analiza la base de datos del código actual y el script SQL y expande la estructura de datos usando las migraciones de Prisma.  Recuerda aplicar buenas practicas, como la definición de Indices y la normalización de la base datos, ya que el ERD proporcionado no cuenta con ello.  Por otra parte, utiliza herramientas visuales para bases de datos PostgreSQL como PGAdmin para verificar que puedes conectar, y que la estructura creada es correcta. También podrás probar a guardar algunos datos y realizar consultas con lo aprendido en este módulo.  ERD:  erDiagram      COMPANY {          int id PK          string name      }      EMPLOYEE {          int id PK          int company_id FK          string name          string email          string role          boolean is_active      }      POSITION {          int id PK          int company_id FK          int interview_flow_id FK          string title          text description          string status          boolean is_visible          string location          text job_description          text requirements          text responsibilities          numeric salary_min          numeric salary_max          string employment_type          text benefits          text company_description          date application_deadline          string contact_info      }      INTERVIEW_FLOW {          int id PK          string description      }      INTERVIEW_STEP {          int id PK          int interview_flow_id FK          int interview_type_id FK          string name          int order_index      }      INTERVIEW_TYPE {          int id PK          string name          text description      }      CANDIDATE {          int id PK          string firstName          string lastName          string email          string phone          string address      }      APPLICATION {          int id PK          int position_id FK          int candidate_id FK          date application_date          string status          text notes      }      INTERVIEW {          int id PK          int application_id FK          int interview_step_id FK          int employee_id FK          date interview_date          string result          int score          text notes      }       COMPANY ||--o{ EMPLOYEE : employs      COMPANY ||--o{ POSITION : offers      POSITION ||--|| INTERVIEW_FLOW : assigns      INTERVIEW_FLOW ||--o{ INTERVIEW_STEP : contains      INTERVIEW_STEP ||--|| INTERVIEW_TYPE : uses      POSITION ||--o{ APPLICATION : receives      CANDIDATE ||--o{ APPLICATION : submits      APPLICATION ||--o{ INTERVIEW : has      INTERVIEW ||--|| INTERVIEW_STEP : consists_of      EMPLOYEE ||--o{ INTERVIEW : conducts          3. Entrega el ejercicio Esperamos tu entrega como un pull request en el repositorio que solo incluya:  Los cambios de modelo y la migración .sql en la carpeta backend/prisma  Un fichero prompts-iniciales.md en la carpeta prompts.  Para ello, debes seguir los siguientes pasos una vez ya tengas el repositorio preparado como se ha explicado en el paso anterior:  Completar el ejercicio: rellenar el prompt, actualizar el modelo schema.prisma e incluir la migración .sql que nos permitiría replicar la actualización de base de datos  Crear una nueva rama para tu entregable con el nombre db-iniciales  Hacer commit  ⁠Git push  En la interfaz de tu repositorio te saldrá un aviso arriba para hacer ⁠Pull request  En caso de que falle, puedes enviar el proyecto en zip por correo a dago@lidr.es.  Si tienes dudas sobre el ejercicio, consúltalas en el grupo de whatsapp para que podamos apoyarte lo más rápido posible, y que otr@s compañer@s también la resuelvan.  Por último, no olvides añadir tus prompts en prompts.md dentro de la carpeta prompts.      ¡A por ello!
+  _(session: `21bf85ac-5031-47ea-9031-d84308987636`)_
+- **2026-05-03 16:25 UTC** — /quit
+  _(session: `21bf85ac-5031-47ea-9031-d84308987636`)_
+- **2026-05-03 16:27 UTC** — a. haga el `/init` b. en este repo el origin es https://github.com/LIDR-academy/AI4Devs-db-202602 - haga un fork hacia `aldrinleal` c. lea - y implemente - eso: --- En este ejercicio vamos a trabajar a fondo con el modelo de datos de LTI.  1. Descarga el repositorio base de Github Apóyate en el repositorio base para este ejercicio:  AI4Devs-db    2. Realiza el ejercicio Tu misión en este ejercicio es actualizar la base de datos con las nuevas entidades que nos permitan operar el flujo completo de aplicación para diversas posiciones.  Usando la IA (y los conocimientos adquiridos en este módulo) procede a convertir el ERD en formato mermaid que te proporcionamos, a un script SQL. Analiza la base de datos del código actual y el script SQL y expande la estructura de datos usando las migraciones de Prisma.  Recuerda aplicar buenas practicas, como la definición de Indices y la normalización de la base datos, ya que el ERD proporcionado no cuenta con ello.  Por otra parte, utiliza herramientas visuales para bases de datos PostgreSQL como PGAdmin para verificar que puedes conectar, y que la estructura creada es correcta. También podrás probar a guardar algunos datos y realizar consultas con lo aprendido en este módulo.  ERD:  erDiagram      COMPANY {          int id PK          string name      }      EMPLOYEE {          int id PK          int company_id FK          string name          string email          string role          boolean is_active      }      POSITION {          int id PK          int company_id FK          int interview_flow_id FK          string title          text description          string status          boolean is_visible          string location          text job_description          text requirements          text responsibilities          numeric salary_min          numeric salary_max          string employment_type          text benefits          text company_description          date application_deadline          string contact_info      }      INTERVIEW_FLOW {          int id PK          string description      }      INTERVIEW_STEP {          int id PK          int interview_flow_id FK          int interview_type_id FK          string name          int order_index      }      INTERVIEW_TYPE {          int id PK          string name          text description      }      CANDIDATE {          int id PK          string firstName          string lastName          string email          string phone          string address      }      APPLICATION {          int id PK          int position_id FK          int candidate_id FK          date application_date          string status          text notes      }      INTERVIEW {          int id PK          int application_id FK          int interview_step_id FK          int employee_id FK          date interview_date          string result          int score          text notes      }       COMPANY ||--o{ EMPLOYEE : employs      COMPANY ||--o{ POSITION : offers      POSITION ||--|| INTERVIEW_FLOW : assigns      INTERVIEW_FLOW ||--o{ INTERVIEW_STEP : contains      INTERVIEW_STEP ||--|| INTERVIEW_TYPE : uses      POSITION ||--o{ APPLICATION : receives      CANDIDATE ||--o{ APPLICATION : submits      APPLICATION ||--o{ INTERVIEW : has      INTERVIEW ||--|| INTERVIEW_STEP : consists_of      EMPLOYEE ||--o{ INTERVIEW : conducts          3. Entrega el ejercicio Esperamos tu entrega como un pull request en el repositorio que solo incluya:  Los cambios de modelo y la migración .sql en la carpeta backend/prisma  Un fichero prompts-iniciales.md en la carpeta prompts.  Para ello, debes seguir los siguientes pasos una vez ya tengas el repositorio preparado como se ha explicado en el paso anterior:  Completar el ejercicio: rellenar el prompt, actualizar el modelo schema.prisma e incluir la migración .sql que nos permitiría replicar la actualización de base de datos  Crear una nueva rama para tu entregable con el nombre db-iniciales  Hacer commit  ⁠Git push  En la interfaz de tu repositorio te saldrá un aviso arriba para hacer ⁠Pull request  En caso de que falle, puedes enviar el proyecto en zip por correo a dago@lidr.es.  Si tienes dudas sobre el ejercicio, consúltalas en el grupo de whatsapp para que podamos apoyarte lo más rápido posible, y que otr@s compañer@s también la resuelvan.  Por último, no olvides añadir tus prompts en prompts.md dentro de la carpeta prompts.      ¡A por ello!
+  _(session: `889a1965-408e-4e81-ad79-1edd64bcc2d6`)_
+- **2026-05-03 16:34 UTC** — redo the steps, as I just installed `podman-docker`
+  _(session: `889a1965-408e-4e81-ad79-1edd64bcc2d6`)_
+- **2026-05-03 16:35 UTC** — /quit
+  _(session: `889a1965-408e-4e81-ad79-1edd64bcc2d6`)_
+- **2026-05-03 16:36 UTC** — a. haga el `/init` b. hay un clon local, pero sin la rama. siga los pasos abajo c. lea - y implemente - eso: --- En este ejercicio vamos a trabajar a fondo con el modelo de datos de LTI.  1. Descarga el repositorio base de Github Apóyate en el repositorio base para este ejercicio:  AI4Devs-db    2. Realiza el ejercicio Tu misión en este ejercicio es actualizar la base de datos con las nuevas entidades que nos permitan operar el flujo completo de aplicación para diversas posiciones.  Usando la IA (y los conocimientos adquiridos en este módulo) procede a convertir el ERD en formato mermaid que te proporcionamos, a un script SQL. Analiza la base de datos del código actual y el script SQL y expande la estructura de datos usando las migraciones de Prisma.  Recuerda aplicar buenas practicas, como la definición de Indices y la normalización de la base datos, ya que el ERD proporcionado no cuenta con ello.  Por otra parte, utiliza herramientas visuales para bases de datos PostgreSQL como PGAdmin para verificar que puedes conectar, y que la estructura creada es correcta. También podrás probar a guardar algunos datos y realizar consultas con lo aprendido en este módulo.  ERD:  erDiagram      COMPANY {          int id PK          string name      }      EMPLOYEE {          int id PK          int company_id FK          string name          string email          string role          boolean is_active      }      POSITION {          int id PK          int company_id FK          int interview_flow_id FK          string title          text description          string status          boolean is_visible          string location          text job_description          text requirements          text responsibilities          numeric salary_min          numeric salary_max          string employment_type          text benefits          text company_description          date application_deadline          string contact_info      }      INTERVIEW_FLOW {          int id PK          string description      }      INTERVIEW_STEP {          int id PK          int interview_flow_id FK          int interview_type_id FK          string name          int order_index      }      INTERVIEW_TYPE {          int id PK          string name          text description      }      CANDIDATE {          int id PK          string firstName          string lastName          string email          string phone          string address      }      APPLICATION {          int id PK          int position_id FK          int candidate_id FK          date application_date          string status          text notes      }      INTERVIEW {          int id PK          int application_id FK          int interview_step_id FK          int employee_id FK          date interview_date          string result          int score          text notes      }       COMPANY ||--o{ EMPLOYEE : employs      COMPANY ||--o{ POSITION : offers      POSITION ||--|| INTERVIEW_FLOW : assigns      INTERVIEW_FLOW ||--o{ INTERVIEW_STEP : contains      INTERVIEW_STEP ||--|| INTERVIEW_TYPE : uses      POSITION ||--o{ APPLICATION : receives      CANDIDATE ||--o{ APPLICATION : submits      APPLICATION ||--o{ INTERVIEW : has      INTERVIEW ||--|| INTERVIEW_STEP : consists_of      EMPLOYEE ||--o{ INTERVIEW : conducts          3. Entrega el ejercicio Esperamos tu entrega como un pull request en el repositorio que solo incluya:  Los cambios de modelo y la migración .sql en la carpeta backend/prisma  Un fichero prompts-iniciales.md en la carpeta prompts.  Para ello, debes seguir los siguientes pasos una vez ya tengas el repositorio preparado como se ha explicado en el paso anterior:  Completar el ejercicio: rellenar el prompt, actualizar el modelo schema.prisma e incluir la migración .sql que nos permitiría replicar la actualización de base de datos  Crear una nueva rama para tu entregable con el nombre db-iniciales  Hacer commit  ⁠Git push  En la interfaz de tu repositorio te saldrá un aviso arriba para hacer ⁠Pull request  En caso de que falle, puedes enviar el proyecto en zip por correo a dago@lidr.es.  Si tienes dudas sobre el ejercicio, consúltalas en el grupo de whatsapp para que podamos apoyarte lo más rápido posible, y que otr@s compañer@s también la resuelvan.  Por último, no olvides añadir tus prompts en prompts.md dentro de la carpeta prompts.      ¡A por ello!
+  _(session: `8fae2751-461e-4417-8052-239d52fa8d2c`)_
+- **2026-05-03 16:47 UTC** — /quit
+  _(session: `8fae2751-461e-4417-8052-239d52fa8d2c`)_
 
-## Prompt 1 — Análisis del ERD y planificación del esquema
-
-**Herramienta**: Claude Code (claude-sonnet-4-6)
-
-**Prompt**:
-```
-Tengo un proyecto LTI con un schema Prisma existente que incluye Candidate, Education,
-WorkExperience y Resume. Necesito expandirlo con las siguientes entidades del ERD:
-
-- COMPANY, EMPLOYEE, POSITION, INTERVIEW_FLOW, INTERVIEW_STEP, INTERVIEW_TYPE,
-  APPLICATION, INTERVIEW
-
-El ERD en formato Mermaid es:
-[ERD proporcionado en el enunciado del ejercicio]
-
-Por favor:
-1. Analiza el schema.prisma actual
-2. Añade los nuevos modelos respetando el ERD
-3. Aplica buenas prácticas: índices en claves foráneas y columnas de búsqueda frecuente,
-   tipos de datos correctos (Decimal para salarios, Date para fechas, Text para campos
-   largos)
-4. Mantén la relación entre Candidate y Application
-5. Genera la migración con Prisma
-```
-
-**Resultado**: Se actualizó `backend/prisma/schema.prisma` con los 8 nuevos modelos
-y se ejecutó `npx prisma migrate dev --name add_lti_entities`.
-
----
-
-## Prompt 2 — Corrección de imagen Docker para podman
-
-**Herramienta**: Claude Code
-
-**Prompt** (implícito, como feedback durante ejecución):
-```
-El docker-compose.yml usa la imagen "postgres" sin calificar, lo que falla en podman
-por la política de short-name resolution. Cambia la imagen a
-docker.io/library/postgres:16 para que funcione con podman-compose.
-```
-
-**Resultado**: Se actualizó `docker-compose.yml` para usar `docker.io/library/postgres:16`.
-
----
-
-## Decisiones de diseño tomadas
-
-### Índices añadidos (más allá del ERD original)
-
-| Tabla | Columna(s) indexadas | Justificación |
-|-------|---------------------|---------------|
-| Candidate | email | Búsqueda frecuente en login/deduplicación |
-| Education, WorkExperience, Resume | candidateId | FK — carga de relaciones del candidato |
-| Company | name | Búsqueda por nombre de empresa |
-| Employee | companyId, email | FK y búsqueda por email |
-| InterviewStep | interviewFlowId, interviewTypeId | FK — carga de pasos del flujo |
-| Position | companyId, interviewFlowId, status | FK + filtrado por estado |
-| Application | positionId, candidateId, status | FK + filtrado por estado de aplicación |
-| Interview | applicationId, interviewStepId, employeeId | FK — joins frecuentes |
-
-### Tipos de datos
-
-- `salaryMin` / `salaryMax`: `Decimal(10,2)` en lugar de `numeric` genérico — precisión financiera
-- `applicationDeadline` / `applicationDate` / `interviewDate`: `Date` (no `DateTime`) — solo se necesita fecha
-- Campos largos (`description`, `requirements`, `responsibilities`, etc.): `Text` sin límite explícito
-- Campos de estado (`status`, `result`, `employmentType`): `VarChar(50)` — valores cortos y predecibles
-
-### Normalización aplicada
-
-- `InterviewType` separado de `InterviewStep`: permite reutilizar tipos en múltiples flujos
-- `InterviewFlow` como entidad independiente: un mismo flujo puede asignarse a múltiples posiciones
-- `Company` centraliza datos de empresa: evita duplicación entre Employee y Position
